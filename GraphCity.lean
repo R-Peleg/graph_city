@@ -1,4 +1,5 @@
 import GraphCity.Basic
+import GraphCity.Coloring.Touching
 import GraphCity.Coloring.Wide
 import GraphCity.Families.Complete
 import GraphCity.Products.Categorical
