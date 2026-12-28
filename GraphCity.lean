@@ -1,5 +1,6 @@
 import GraphCity.Basic
 import GraphCity.Coloring.BigFamily
+import GraphCity.Coloring.Bridge
 import GraphCity.Coloring.Brooks
 import GraphCity.Coloring.CliqueJoin
 import GraphCity.Coloring.ConeBounds
