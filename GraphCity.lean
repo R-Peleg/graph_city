@@ -1,4 +1,5 @@
 import GraphCity.Basic
+import GraphCity.Coloring.BoundedTests
 import GraphCity.Coloring.CoverOrder
 import GraphCity.Coloring.Persistent
 import GraphCity.Coloring.QueryTree
