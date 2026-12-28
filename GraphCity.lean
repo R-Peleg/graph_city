@@ -17,6 +17,7 @@ import GraphCity.Coloring.Touching
 import GraphCity.Coloring.Wide
 import GraphCity.Combinatorics.Konig
 import GraphCity.Combinatorics.PolynomialHash
+import GraphCity.Combinatorics.RandomOrder
 import GraphCity.Constructions.HajosSum
 import GraphCity.Extremal.SparseExpander
 import GraphCity.Families.Complete
