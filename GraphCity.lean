@@ -1,6 +1,7 @@
 import GraphCity.Basic
 import GraphCity.Coloring.Wide
 import GraphCity.Families.Complete
+import GraphCity.Topology.OctahedralTucker
 import GraphCity.Products.Categorical
 import GraphCity.Products.Exponential
 import GraphCity.Products.ElZaharSauer
