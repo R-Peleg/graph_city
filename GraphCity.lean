@@ -5,6 +5,7 @@ import GraphCity.Coloring.CliqueJoin
 import GraphCity.Coloring.ConeBounds
 import GraphCity.Coloring.ConeCode
 import GraphCity.Coloring.ConeCodeFour
+import GraphCity.Coloring.ConeOrder
 import GraphCity.Coloring.CriticalDegree
 import GraphCity.Coloring.GallaiTree
 import GraphCity.Coloring.Selector
