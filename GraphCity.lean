@@ -1,4 +1,6 @@
 import GraphCity.Basic
+import GraphCity.Coloring.CriticalDegree
+import GraphCity.Coloring.Fractional
 import GraphCity.Coloring.Wide
 import GraphCity.Constructions.HajosSum
 import GraphCity.Extremal.SparseExpander
@@ -9,5 +11,8 @@ import GraphCity.Products.Categorical
 import GraphCity.Products.CliqueRigidity
 import GraphCity.Products.ElZaharSauer
 import GraphCity.Products.Exponential
+import GraphCity.Products.Pinned
+import GraphCity.Spectral.ExpanderMixing
+import GraphCity.Spectral.WalkMixing
 import GraphCity.Topology.OctahedralTucker
 import GraphCity.Walks.Periodic
