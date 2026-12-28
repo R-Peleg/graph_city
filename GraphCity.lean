@@ -3,6 +3,7 @@ import GraphCity.Coloring.Degenerate
 import GraphCity.Coloring.Wide
 import GraphCity.Constructions.HajosSum
 import GraphCity.Constructions.WideFactor
+import GraphCity.Constructions.WideFactorWidth
 import GraphCity.Families.Complete
 import GraphCity.Families.Kneser
 import GraphCity.Products.Categorical
