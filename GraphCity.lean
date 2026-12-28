@@ -23,6 +23,7 @@ import GraphCity.Combinatorics.PolynomialHash
 import GraphCity.Combinatorics.RandomOrder
 import GraphCity.Constructions.HajosSum
 import GraphCity.Constructions.WideFactor
+import GraphCity.Constructions.WideFactorWidth
 import GraphCity.Extremal.SparseExpander
 import GraphCity.Families.Complete
 import GraphCity.Families.Kneser
