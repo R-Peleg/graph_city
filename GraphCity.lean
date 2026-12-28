@@ -1,9 +1,13 @@
 import GraphCity.Basic
 import GraphCity.Coloring.Wide
+import GraphCity.Constructions.HajosSum
 import GraphCity.Families.Complete
 import GraphCity.Families.Kneser
 import GraphCity.Families.KneserWide
 import GraphCity.Families.StableKneser
 import GraphCity.Products.Categorical
+import GraphCity.Products.CliqueRigidity
+import GraphCity.Products.ElZaharSauer
 import GraphCity.Products.Exponential
 import GraphCity.Topology.OctahedralTucker
+import GraphCity.Walks.Periodic
