@@ -5,6 +5,8 @@ import GraphCity.Coloring.QueryTree
 import GraphCity.Coloring.Wide
 import GraphCity.Combinatorics.HomCounts
 import GraphCity.Constructions.HajosSum
+import GraphCity.Extremal.SparseExpander
+import GraphCity.Extremal.SparseReplacement
 import GraphCity.Families.Complete
 import GraphCity.Families.Kneser
 import GraphCity.Products.Categorical
