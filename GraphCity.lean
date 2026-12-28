@@ -1,5 +1,6 @@
 import GraphCity.Basic
 import GraphCity.Coloring.ConeCode
+import GraphCity.Coloring.ConeOrder
 import GraphCity.Coloring.Wide
 import GraphCity.Combinatorics.RandomOrder
 import GraphCity.Constructions.HajosSum
