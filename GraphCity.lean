@@ -19,6 +19,7 @@ import GraphCity.Coloring.SelectorThree
 import GraphCity.Coloring.Touching
 import GraphCity.Coloring.TouchingSharp
 import GraphCity.Coloring.Wide
+import GraphCity.Coloring.WideWalks
 import GraphCity.Combinatorics.Konig
 import GraphCity.Combinatorics.PolynomialHash
 import GraphCity.Combinatorics.RandomOrder
