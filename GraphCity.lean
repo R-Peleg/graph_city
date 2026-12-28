@@ -1,4 +1,5 @@
 import GraphCity.Basic
+import GraphCity.Coloring.CriticalDegree
 import GraphCity.Coloring.Fractional
 import GraphCity.Coloring.Wide
 import GraphCity.Constructions.HajosSum
