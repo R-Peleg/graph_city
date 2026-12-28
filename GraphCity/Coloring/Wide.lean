@@ -37,6 +37,24 @@ variable {V : Type*} {G : SimpleGraph V} {C : Type*}
 def IsWide (G : SimpleGraph V) (ℓ : ℕ) (c : V → C) : Prop :=
   ∀ ⦃v w : V⦄ (p : G.Walk v w), p.length = ℓ → c v ≠ c w
 
+/-- A graph with a colouring which is wide at an odd `ℓ` has no odd closed walk of length at most
+`ℓ`. -/
+theorem IsWide.lt_length {G : SimpleGraph V} {ℓ : ℕ} {c : V → C} (h : IsWide G ℓ c)
+    (hℓ : ℓ % 2 = 1) {v : V} (p : G.Walk v v) (hp : p.length % 2 = 1) : ℓ < p.length := by
+  by_contra hle
+  have key : ∀ i : ℕ, ∃ q : G.Walk v v, q.length = p.length + 2 * i := by
+    intro i
+    induction i with
+    | zero => exact ⟨p, rfl⟩
+    | succ i ih =>
+      obtain ⟨q, hq⟩ := ih
+      cases p with
+      | nil => simp at hp
+      | cons hvw p' =>
+        exact ⟨.cons hvw (.cons hvw.symm q), by simp only [Walk.length_cons] at hq ⊢; omega⟩
+  obtain ⟨q, hq⟩ := key ((ℓ - p.length) / 2)
+  exact h q (by omega) rfl
+
 /-- Wide colourings pull back along homomorphisms. -/
 theorem IsWide.comp {V' : Type*} {G' : SimpleGraph V'} {ℓ : ℕ} {c : V → C} (h : IsWide G ℓ c)
     (f : G' →g G) : IsWide G' ℓ (c ∘ f) :=
