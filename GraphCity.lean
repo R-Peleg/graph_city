@@ -7,4 +7,5 @@ import GraphCity.Products.CliqueRigidity
 import GraphCity.Products.ElZaharSauer
 import GraphCity.Products.Exponential
 import GraphCity.Products.Join
+import GraphCity.Spectral.ExpanderMixing
 import GraphCity.Walks.Periodic
