@@ -12,5 +12,6 @@ import GraphCity.Products.ElZaharSauer
 import GraphCity.Products.Exponential
 import GraphCity.Products.Join
 import GraphCity.Products.ListRigidity
+import GraphCity.Products.Pinned
 import GraphCity.Spectral.ExpanderMixing
 import GraphCity.Walks.Periodic
