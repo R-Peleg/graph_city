@@ -7,11 +7,14 @@ import GraphCity.Coloring.ConeBounds
 import GraphCity.Coloring.ConeCode
 import GraphCity.Coloring.ConeCodeFour
 import GraphCity.Coloring.ConeOrder
+import GraphCity.Coloring.CoverOrder
 import GraphCity.Coloring.CriticalDegree
 import GraphCity.Coloring.Degenerate
 import GraphCity.Coloring.Fractional
 import GraphCity.Coloring.GallaiTree
 import GraphCity.Coloring.LocalObstruction
+import GraphCity.Coloring.Persistent
+import GraphCity.Coloring.QueryTree
 import GraphCity.Coloring.Selector
 import GraphCity.Coloring.SelectorFour
 import GraphCity.Coloring.SelectorHub
