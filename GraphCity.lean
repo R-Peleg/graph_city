@@ -1,5 +1,6 @@
 import GraphCity.Basic
 import GraphCity.Coloring.BigFamily
+import GraphCity.Coloring.ConeCode
 import GraphCity.Coloring.Selector
 import GraphCity.Coloring.SelectorThree
 import GraphCity.Families.Complete
