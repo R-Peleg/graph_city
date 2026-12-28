@@ -28,6 +28,7 @@ import GraphCity.Coloring.Touching
 import GraphCity.Coloring.TouchingSharp
 import GraphCity.Coloring.Wide
 import GraphCity.Coloring.WideWalks
+import GraphCity.Combinatorics.HomCounts
 import GraphCity.Combinatorics.Konig
 import GraphCity.Combinatorics.LocalPatterns
 import GraphCity.Combinatorics.PolynomialHash
