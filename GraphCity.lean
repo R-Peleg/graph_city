@@ -4,6 +4,7 @@ import GraphCity.Coloring.GallaiTree
 import GraphCity.Coloring.Touching
 import GraphCity.Coloring.Wide
 import GraphCity.Constructions.HajosSum
+import GraphCity.Extremal.SparseExpander
 import GraphCity.Families.Complete
 import GraphCity.Products.Categorical
 import GraphCity.Products.CliqueRigidity
