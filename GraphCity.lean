@@ -6,6 +6,8 @@ import GraphCity.Coloring.Wide
 import GraphCity.Constructions.HajosSum
 import GraphCity.Extremal.SparseExpander
 import GraphCity.Families.Complete
+import GraphCity.Families.Kneser
+import GraphCity.Families.KneserWide
 import GraphCity.Products.Categorical
 import GraphCity.Products.CliqueRigidity
 import GraphCity.Products.ElZaharSauer
@@ -14,4 +16,5 @@ import GraphCity.Products.Join
 import GraphCity.Products.ListRigidity
 import GraphCity.Products.Pinned
 import GraphCity.Spectral.ExpanderMixing
+import GraphCity.Topology.OctahedralTucker
 import GraphCity.Walks.Periodic
