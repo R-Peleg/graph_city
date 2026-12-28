@@ -9,5 +9,6 @@ import GraphCity.Products.CliqueRigidity
 import GraphCity.Products.ElZaharSauer
 import GraphCity.Products.Exponential
 import GraphCity.Products.Pinned
+import GraphCity.Spectral.HoffmanTight
 import GraphCity.Topology.OctahedralTucker
 import GraphCity.Walks.Periodic
