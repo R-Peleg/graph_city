@@ -45,6 +45,7 @@ import GraphCity.Products.ListRigidity
 import GraphCity.Products.Pinned
 import GraphCity.Spectral.CliqueBlowup
 import GraphCity.Spectral.ExpanderMixing
+import GraphCity.Spectral.HoffmanTight
 import GraphCity.Spectral.WalkMixing
 import GraphCity.Topology.LayerPotential
 import GraphCity.Topology.OctahedralTucker
