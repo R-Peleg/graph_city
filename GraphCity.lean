@@ -64,6 +64,7 @@ import GraphCity.Random.JoinedSets
 import GraphCity.Random.LargeGirth
 import GraphCity.Random.PartiteColoring
 import GraphCity.Spectral.CliqueBlowup
+import GraphCity.Products.Pinned
 import GraphCity.Spectral.ExpanderMixing
 import GraphCity.Spectral.HoffmanTight
 import GraphCity.Spectral.WalkMixing
