@@ -43,6 +43,7 @@ import GraphCity.Products.Join
 import GraphCity.Products.ListRigidity
 import GraphCity.Products.Pinned
 import GraphCity.Spectral.ExpanderMixing
+import GraphCity.Spectral.WalkMixing
 import GraphCity.Topology.LayerPotential
 import GraphCity.Topology.OctahedralTucker
 import GraphCity.Walks.Periodic
