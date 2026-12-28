@@ -28,6 +28,7 @@ import GraphCity.Families.KneserPairs
 import GraphCity.Families.KneserSeparation
 import GraphCity.Families.KneserWide
 import GraphCity.Families.Shift
+import GraphCity.Families.StableKneser
 import GraphCity.Products.Categorical
 import GraphCity.Products.CliqueRigidity
 import GraphCity.Products.ElZaharSauer
