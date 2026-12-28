@@ -28,6 +28,7 @@ import GraphCity.Constructions.HajosSum
 import GraphCity.Constructions.WideFactor
 import GraphCity.Constructions.WideFactorWidth
 import GraphCity.Extremal.SparseExpander
+import GraphCity.Extremal.SparseReplacement
 import GraphCity.Families.Complete
 import GraphCity.Families.Kneser
 import GraphCity.Families.KneserConnected

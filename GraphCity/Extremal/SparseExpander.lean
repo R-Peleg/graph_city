@@ -26,8 +26,9 @@ places of the sequence, some other place holds a pair joining the two sets. The 
 short cycles is bounded by `r / 2`, for a constant `r`. So with probability at least `1/2` there are
 at most `r` short cycles, and we remove one pair from each.
 
-## Main result
+## Main results
 
+* `exists_sparse_parts`: the graph with parts, in which small sets in different parts are joined.
 * `exists_sparse_expander`
 
 ## Reference
@@ -158,15 +159,6 @@ def graphOf {k m K : ℕ} (ω : Fin K → Pair k m) (I : Finset (Fin K)) :
   Adj x y := ∃ i ∉ I, (ω i).1 = (x, y) ∨ (ω i).1 = (y, x)
   symm := ⟨fun _ _ ⟨i, hi, h⟩ ↦ ⟨i, hi, h.symm⟩⟩
   loopless := ⟨fun x ⟨i, _, h⟩ ↦ (ω i).2 (by rcases h with h | h <;> rw [h])⟩
-
-theorem graphOf_colorable {k m K : ℕ} (ω : Fin K → Pair k m) (I : Finset (Fin K)) :
-    (graphOf ω I).Colorable k := by
-  refine ⟨Coloring.mk Prod.fst ?_⟩
-  rintro x y ⟨i, -, h⟩ he
-  refine (ω i).2 ?_
-  rcases h with h | h <;> rw [h]
-  · exact he
-  · exact he.symm
 
 /-- `v` runs along a closed walk of length `l`, whose edges are found at the places `ι` of `ω`. -/
 def IsShort {k m K l : ℕ} (ω : Fin K → Pair k m) (v : Fin l → Fin k × Fin m)
@@ -441,6 +433,75 @@ theorem exists_part {a t : ℕ} (ht : 0 < t) (A : Finset (Fin (a + 1) × Fin (a 
   have h5 := Nat.mul_le_mul_left a h4
   nlinarith
 
+/-- **Sparse graphs with parts.** For `k ≥ 2`, `s ≥ 1` and any `g` there are `t ≥ 1` and a graph
+with `k` independent parts of `s t` vertices, without cycles of length at most `g`, in which any two
+sets of `t` vertices in different parts are joined by an edge. -/
+theorem exists_sparse_parts {k s : ℕ} (hk : 2 ≤ k) (hs : 0 < s) (g : ℕ) :
+    ∃ (t : ℕ) (G : SimpleGraph (Fin k × Fin (s * t))), 0 < t ∧
+      (∀ x y, G.Adj x y → x.1 ≠ y.1) ∧ (∀ x (p : G.Walk x x), p.IsCycle → g < p.length) ∧
+      ∀ S T : Finset (Fin k × Fin (s * t)), S.card = t → T.card = t →
+        (∀ x ∈ S, ∀ y ∈ T, x.1 ≠ y.1) → ∃ a ∈ S, ∃ b ∈ T, G.Adj a b := by
+  classical
+  let M := k * (k - 1) * s ^ 2
+  let L := 2 * (k * s) + 1
+  let c := 2 * (k * s) * (L + 1)
+  let r := 2 * ∑ l ∈ range (g + 1), c ^ l
+  obtain ⟨t, hrt, hlarge⟩ := exists_large (M * (L + 1)) r
+  have ht : 0 < t := by omega
+  let m := s * t
+  let K := M * (L + 1) * t
+  have hk1 : 0 < k - 1 := by omega
+  have hk0 : 0 < k := by omega
+  have hM : 0 < M := by positivity
+  have hm : 0 < m := by positivity
+  have hK : 0 < K := by positivity
+  have hN : Fintype.card (Pair k m) = M * t ^ 2 := by
+    rw [card_pair]
+    simp only [M, m]
+    ring
+  have hN0 : 0 < Fintype.card (Pair k m) := by rw [hN]; positivity
+  have h1 := card_not_joins (k := k) (m := m) (K := K) (t := t) (r := r) (M := M) (L := L) hM hK
+    (by
+      have : r ≤ M * t := hrt.le.trans (Nat.le_mul_of_pos_left _ hM)
+      simp only [K]
+      nlinarith) hN ht (by simp only [L, m]; ring) (by simpa only [K, Nat.cast_mul] using hlarge)
+  have h2 := card_many_shorts (k := k) (m := m) (K := K) (g := g) (c := c) (r := r) hN0
+    (by rw [hN]; simp only [m, K, c]; apply le_of_eq; ring) rfl
+  obtain ⟨ω, hω⟩ : ∃ ω : Fin K → Pair k m,
+      ω ∉ (univ.filter fun ω : Fin K → Pair k m ↦ ¬ Joins t r ω) ∪
+        univ.filter fun ω : Fin K → Pair k m ↦ r < (shorts g ω).card := by
+    by_contra hne
+    push Not at hne
+    have h3 := card_le_card (fun ω _ ↦ hne ω : (univ : Finset (Fin K → Pair k m)) ⊆ _)
+    have h4 := h3.trans (card_union_le _ _)
+    rw [card_univ, Fintype.card_fun, Fintype.card_fin] at h4
+    have h5 : ((Fintype.card (Pair k m) ^ K : ℕ) : ℝ) ≤ _ := Nat.cast_le.2 h4
+    have h6 : ((2 * (univ.filter fun ω : Fin K → Pair k m ↦
+      r < (shorts g ω).card).card : ℕ) : ℝ) < _ := Nat.cast_lt.2 h2
+    push_cast at h5 h6
+    linarith
+  rw [mem_union, not_or] at hω
+  have hJ : Joins t r ω := by simpa using hω.1
+  have hS : (shorts g ω).card ≤ r := by simpa using hω.2
+  let pick : (Σ l : Fin (g + 1), (Fin l → Fin k × Fin m) × (Fin l → Fin K)) → Fin K :=
+    fun σ ↦ if h : 0 < (σ.1 : ℕ) then σ.2.2 ⟨0, h⟩ else ⟨0, hK⟩
+  let I := (shorts g ω).image pick
+  have hI : I.card ≤ r := card_image_le.trans hS
+  refine ⟨t, graphOf ω I, ht, ?_, fun x p hp ↦ ?_, fun S T hS hT hST ↦ ?_⟩
+  · rintro x y ⟨i, -, h⟩ he
+    refine (ω i).2 ?_
+    rcases h with h | h <;> rw [h]
+    exacts [he, he.symm]
+  · by_contra hle
+    rw [not_lt] at hle
+    obtain ⟨v, ι, hι, hshort, hιI⟩ := exists_isShort_of_isCycle p hp
+    have h0 : 0 < p.length := by have := hp.three_le_length; omega
+    refine hιI ⟨0, h0⟩ (mem_image.2 ⟨⟨⟨p.length, by omega⟩, v, ι⟩, ?_, ?_⟩)
+    · exact mem_filter.2 ⟨mem_univ _, hι, hshort⟩
+    · simp only [pick, h0, dite_true]
+  · obtain ⟨p, hp, h3, h4⟩ := hJ S T hS hT hST I hI
+    exact ⟨_, h3, _, h4, p, hp, Or.inl rfl⟩
+
 /-- The main theorem, for graphs in `Type`. For `k ≥ 2` and any `g` there is a finite nonempty
 `k`-colourable graph without cycles of length at most `g`, in which any two sets of at least
 `|V| / (k - 1)` vertices, possibly overlapping, are joined by an edge. -/
@@ -452,66 +513,18 @@ theorem exists_sparse_expander_aux {k : ℕ} (hk : 2 ≤ k) (g : ℕ) :
   classical
   obtain ⟨a, rfl⟩ : ∃ a, k = a + 1 := ⟨k - 1, by omega⟩
   have ha : 0 < a := by omega
-  let M := (a + 1) * a ^ 5
-  let L := 2 * ((a + 1) * a ^ 2) + 1
-  let c := 2 * ((a + 1) * a ^ 2) * (L + 1)
-  let r := 2 * ∑ l ∈ range (g + 1), c ^ l
-  obtain ⟨t, hrt, hlarge⟩ := exists_large (M * (L + 1)) r
-  have ht : 0 < t := by omega
-  let m := a ^ 2 * t
-  let K := M * (L + 1) * t
-  have hM : 0 < M := by positivity
-  have hm : 0 < m := by positivity
-  have hK : 0 < K := by positivity
-  have hN : Fintype.card (Pair (a + 1) m) = M * t ^ 2 := by
-    rw [card_pair]
-    simp only [M, m, Nat.add_sub_cancel]
-    ring
-  have hN0 : 0 < Fintype.card (Pair (a + 1) m) := by rw [hN]; positivity
-  have h1 := card_not_joins (k := a + 1) (m := m) (K := K) (t := t) (r := r) (M := M) (L := L) hM hK
-    (by
-      have : r ≤ M * t := hrt.le.trans (Nat.le_mul_of_pos_left _ hM)
-      simp only [K]
-      nlinarith) hN ht (by simp only [L, m]; ring) (by simpa only [K, Nat.cast_mul] using hlarge)
-  have h2 := card_many_shorts (k := a + 1) (m := m) (K := K) (g := g) (c := c) (r := r) hN0
-    (by rw [hN]; simp only [m, K, c]; apply le_of_eq; ring) rfl
-  obtain ⟨ω, hω⟩ : ∃ ω : Fin K → Pair (a + 1) m,
-      ω ∉ (univ.filter fun ω : Fin K → Pair (a + 1) m ↦ ¬ Joins t r ω) ∪
-        univ.filter fun ω : Fin K → Pair (a + 1) m ↦ r < (shorts g ω).card := by
-    by_contra hne
-    push Not at hne
-    have h3 := card_le_card (fun ω _ ↦ hne ω : (univ : Finset (Fin K → Pair (a + 1) m)) ⊆ _)
-    have h4 := h3.trans (card_union_le _ _)
-    rw [card_univ, Fintype.card_fun, Fintype.card_fin] at h4
-    have h5 : ((Fintype.card (Pair (a + 1) m) ^ K : ℕ) : ℝ) ≤ _ := Nat.cast_le.2 h4
-    have h6 : ((2 * (univ.filter fun ω : Fin K → Pair (a + 1) m ↦
-      r < (shorts g ω).card).card : ℕ) : ℝ) < _ := Nat.cast_lt.2 h2
-    push_cast at h5 h6
-    linarith
-  rw [mem_union, not_or] at hω
-  have hJ : Joins t r ω := by simpa using hω.1
-  have hS : (shorts g ω).card ≤ r := by simpa using hω.2
-  let pick : (Σ l : Fin (g + 1), (Fin l → Fin (a + 1) × Fin m) × (Fin l → Fin K)) → Fin K :=
-    fun σ ↦ if h : 0 < (σ.1 : ℕ) then σ.2.2 ⟨0, h⟩ else ⟨0, hK⟩
-  let I := (shorts g ω).image pick
-  have hI : I.card ≤ r := card_image_le.trans hS
-  refine ⟨Fin (a + 1) × Fin m, inferInstance, graphOf ω I, ⟨(0, ⟨0, hm⟩)⟩, graphOf_colorable ω I,
-    fun x p hp ↦ ?_, fun A B hA hB ↦ ?_⟩
-  · by_contra hle
-    rw [not_lt] at hle
-    obtain ⟨v, ι, hι, hshort, hιI⟩ := exists_isShort_of_isCycle p hp
-    have h0 : 0 < p.length := by have := hp.three_le_length; omega
-    refine hιI ⟨0, h0⟩ (mem_image.2 ⟨⟨⟨p.length, by omega⟩, v, ι⟩, ?_, ?_⟩)
-    · exact mem_filter.2 ⟨mem_univ _, hι, hshort⟩
-    · simp only [pick, h0, dite_true]
-  · rw [Fintype.card_prod, Fintype.card_fin, Fintype.card_fin, Nat.add_sub_cancel] at hA hB
-    obtain ⟨i, -, hi⟩ := exists_part ht A ha hA 0
-    obtain ⟨j, hji, hj⟩ := exists_part ht B ha hB i
-    obtain ⟨S, hSA, hS⟩ := exists_subset_card_eq hi
-    obtain ⟨T, hTB, hT⟩ := exists_subset_card_eq hj
-    obtain ⟨p, hp, h3, h4⟩ := hJ S T hS hT (fun x hx y hy he ↦ hji (by
-      rw [← (mem_filter.1 (hSA hx)).2, ← (mem_filter.1 (hTB hy)).2, he])) I hI
-    exact ⟨_, (mem_filter.1 (hSA h3)).1, _, (mem_filter.1 (hTB h4)).1, p, hp, Or.inl rfl⟩
+  obtain ⟨t, G, ht, hcol, hg, hG⟩ := exists_sparse_parts (s := a ^ 2) hk (by positivity) g
+  have hm : 0 < a ^ 2 * t := by positivity
+  refine ⟨_, inferInstance, G, ⟨(0, ⟨0, hm⟩)⟩, ⟨Coloring.mk Prod.fst fun h ↦ hcol _ _ h⟩, hg,
+    fun A B hA hB ↦ ?_⟩
+  rw [Fintype.card_prod, Fintype.card_fin, Fintype.card_fin, Nat.add_sub_cancel] at hA hB
+  obtain ⟨i, -, hi⟩ := exists_part ht A ha hA 0
+  obtain ⟨j, hji, hj⟩ := exists_part ht B ha hB i
+  obtain ⟨S, hSA, hS⟩ := exists_subset_card_eq hi
+  obtain ⟨T, hTB, hT⟩ := exists_subset_card_eq hj
+  obtain ⟨x, hx, y, hy, hxy⟩ := hG S T hS hT fun x hx y hy he ↦ hji (by
+    rw [← (mem_filter.1 (hSA hx)).2, ← (mem_filter.1 (hTB hy)).2, he])
+  exact ⟨x, (mem_filter.1 (hSA hx)).1, y, (mem_filter.1 (hTB hy)).1, hxy⟩
 
 universe u in
 /-- **Sparse expanders.** For `k ≥ 2` and any `g` there is a finite nonempty `k`-colourable graph
