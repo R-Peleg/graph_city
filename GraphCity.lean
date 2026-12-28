@@ -17,6 +17,7 @@ import GraphCity.Coloring.SelectorSharedHub
 import GraphCity.Coloring.SelectorSweep
 import GraphCity.Coloring.SelectorThree
 import GraphCity.Coloring.Touching
+import GraphCity.Coloring.TouchingSharp
 import GraphCity.Coloring.Wide
 import GraphCity.Combinatorics.Konig
 import GraphCity.Combinatorics.PolynomialHash
