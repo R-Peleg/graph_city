@@ -1,9 +1,11 @@
 import GraphCity.Basic
 import GraphCity.Coloring.CoverOrder
+import GraphCity.Coloring.KneserDeletion
 import GraphCity.Coloring.Persistent
 import GraphCity.Coloring.QueryTree
 import GraphCity.Coloring.Touching
 import GraphCity.Coloring.Wide
+import GraphCity.Combinatorics.ThinComplement
 import GraphCity.Constructions.HajosSum
 import GraphCity.Families.Complete
 import GraphCity.Families.Kneser
