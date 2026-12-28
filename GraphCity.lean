@@ -33,6 +33,7 @@ import GraphCity.Families.KneserPairs
 import GraphCity.Families.KneserSeparation
 import GraphCity.Families.KneserWide
 import GraphCity.Families.PairCayley
+import GraphCity.Families.RandomCayley
 import GraphCity.Families.Shift
 import GraphCity.Families.StableKneser
 import GraphCity.Products.Categorical
