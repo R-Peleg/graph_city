@@ -1,8 +1,11 @@
 import GraphCity.Basic
 import GraphCity.Coloring.CoverOrder
+import GraphCity.Coloring.LocalBlocks
+import GraphCity.Coloring.PartnerSize
 import GraphCity.Coloring.Persistent
 import GraphCity.Coloring.QueryTree
 import GraphCity.Coloring.Wide
+import GraphCity.Combinatorics.LocalPatterns
 import GraphCity.Constructions.HajosSum
 import GraphCity.Families.Complete
 import GraphCity.Families.Kneser
