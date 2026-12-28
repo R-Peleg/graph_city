@@ -1,4 +1,5 @@
 import GraphCity.Basic
+import GraphCity.Coloring.CliqueJoin
 import GraphCity.Coloring.Wide
 import GraphCity.Combinatorics.Konig
 import GraphCity.Constructions.HajosSum
