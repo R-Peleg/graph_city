@@ -3,6 +3,7 @@ import GraphCity.Coloring.BigFamily
 import GraphCity.Coloring.Brooks
 import GraphCity.Coloring.ConeBounds
 import GraphCity.Coloring.ConeCode
+import GraphCity.Coloring.ConeCodeFour
 import GraphCity.Coloring.GallaiTree
 import GraphCity.Coloring.Selector
 import GraphCity.Coloring.SelectorFour
