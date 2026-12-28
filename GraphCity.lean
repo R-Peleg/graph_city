@@ -47,6 +47,11 @@ import GraphCity.Products.Exponential
 import GraphCity.Products.Join
 import GraphCity.Products.ListRigidity
 import GraphCity.Products.Pinned
+import GraphCity.Random.BinomialGraph
+import GraphCity.Random.ColorClasses
+import GraphCity.Random.Density
+import GraphCity.Random.JoinedSets
+import GraphCity.Random.LargeGirth
 import GraphCity.Spectral.CliqueBlowup
 import GraphCity.Spectral.ExpanderMixing
 import GraphCity.Spectral.HoffmanTight
