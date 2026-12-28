@@ -8,6 +8,7 @@ import GraphCity.Coloring.GallaiTree
 import GraphCity.Coloring.Selector
 import GraphCity.Coloring.SelectorFour
 import GraphCity.Coloring.SelectorHub
+import GraphCity.Coloring.SelectorSharedHub
 import GraphCity.Coloring.SelectorSweep
 import GraphCity.Coloring.SelectorThree
 import GraphCity.Coloring.Touching
