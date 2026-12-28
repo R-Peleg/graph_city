@@ -7,6 +7,7 @@ import GraphCity.Coloring.ConeCode
 import GraphCity.Coloring.ConeCodeFour
 import GraphCity.Coloring.ConeOrder
 import GraphCity.Coloring.CriticalDegree
+import GraphCity.Coloring.Degenerate
 import GraphCity.Coloring.GallaiTree
 import GraphCity.Coloring.Selector
 import GraphCity.Coloring.SelectorFour
