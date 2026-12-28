@@ -1,4 +1,5 @@
 import GraphCity.Basic
+import GraphCity.Constructions.HajosSum
 import GraphCity.Coloring.Wide
 import GraphCity.Families.Complete
 import GraphCity.Families.Kneser
