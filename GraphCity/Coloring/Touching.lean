@@ -4,6 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Reuven Peleg
 -/
 import GraphCity.Products.Exponential
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.Positivity
 
 /-!
 # Touching families and colourings of exponential graphs
@@ -15,6 +19,8 @@ members touch, including each member with itself.
 
 * `colorGraph_colorable_of_touching`: if every map `V → Fin n` is constant on some member of a
   touching family, then `K_n ^ G` is `n`-colourable.
+* `colorGraph_colorable_of_weight`: the members are the sets of weight at least `1 / n`, for a
+  probability weight on `V`. So `K_n ^ G` is `n`-colourable if `G` has good expansion.
 * `colorGraph_colorable_of_edges`: the special case where the members are the edges of a graph
   `F` which is not `n`-colourable.
 * `colorGraph_colorable_of_turzik`: Turzík's theorem, the case `F = G`.
@@ -45,6 +51,33 @@ theorem colorGraph_colorable_of_touching (D : ι → Set V) (hD : ∀ i j, Touch
   refine ⟨Coloring.mk c fun {f g} hfg he ↦ ?_⟩
   obtain ⟨a, ha, b, hb, hab⟩ := hD (i f) (i g)
   exact hfg.2 hab ((hc f a ha).trans (he.trans (hc g b hb).symm))
+
+/-- **Expansion.** Let `μ` be a probability weight on the vertices such that any two sets of weight
+at least `1 / n` are joined by an edge. Then `K_n ^ G` is `n`-colourable. -/
+theorem colorGraph_colorable_of_weight [Fintype V] (hn : 0 < n) (μ : V → ℝ)
+    (hμ : ∑ v, μ v = 1)
+    (h : ∀ A B : Finset V, 1 / (n : ℝ) ≤ ∑ v ∈ A, μ v → 1 / (n : ℝ) ≤ ∑ v ∈ B, μ v →
+      ∃ a ∈ A, ∃ b ∈ B, G.Adj a b) : (colorGraph n G).Colorable n := by
+  classical
+  refine colorGraph_colorable_of_touching
+    (ι := {A : Finset V // 1 / (n : ℝ) ≤ ∑ v ∈ A, μ v}) (fun A ↦ A.1)
+    (fun A B ↦ h A.1 B.1 A.2 B.2) fun f ↦ ?_
+  by_contra hne
+  push Not at hne
+  have hlt : ∀ c : Fin n, ∑ v with f v = c, μ v < 1 / (n : ℝ) := by
+    intro c
+    by_contra hge
+    obtain ⟨x, hx, hx'⟩ := hne ⟨_, not_lt.1 hge⟩ c
+    exact hx' (Finset.mem_filter.1 hx).2
+  have hsum : ∑ c : Fin n, ∑ v with f v = c, μ v = 1 := by
+    rw [Finset.sum_fiberwise, hμ]
+  have : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
+  have := Finset.sum_lt_sum_of_nonempty (s := Finset.univ) Finset.univ_nonempty fun c _ ↦ hlt c
+  rw [hsum] at this
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at this
+  have hn' : (n : ℝ) ≠ 0 := by positivity
+  rw [mul_one_div_cancel hn'] at this
+  exact lt_irrefl _ this
 
 /-- If `F` is a graph on `V` which is not `n`-colourable and the edges of `F`, as vertex pairs,
 pairwise touch in `G`, then `K_n ^ G` is `n`-colourable. Typically `F` is a subgraph of `G`. -/
