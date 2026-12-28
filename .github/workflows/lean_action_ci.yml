@@ -13,7 +13,11 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Not ubuntu-latest: on Ubuntu 26.04 the docs build fails with "cannot allocate memory".
+    # Lean gives each thread a 1 GiB stack, and glibc >= 2.42 merges them into one mapping
+    # too large for `fork`. See https://github.com/leanprover/lean4/issues/17159.
+    # doc-gen4 v4.37.0 blocks far fewer threads, so retry ubuntu-latest from there.
+    runs-on: ubuntu-24.04
 
     steps:
       - uses: actions/checkout@v5
