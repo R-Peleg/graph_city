@@ -12,7 +12,9 @@ import GraphCity.Coloring.CriticalDegree
 import GraphCity.Coloring.Degenerate
 import GraphCity.Coloring.Fractional
 import GraphCity.Coloring.GallaiTree
+import GraphCity.Coloring.LocalBlocks
 import GraphCity.Coloring.LocalObstruction
+import GraphCity.Coloring.PartnerSize
 import GraphCity.Coloring.Persistent
 import GraphCity.Coloring.QueryTree
 import GraphCity.Coloring.Selector
@@ -26,6 +28,7 @@ import GraphCity.Coloring.TouchingSharp
 import GraphCity.Coloring.Wide
 import GraphCity.Coloring.WideWalks
 import GraphCity.Combinatorics.Konig
+import GraphCity.Combinatorics.LocalPatterns
 import GraphCity.Combinatorics.PolynomialHash
 import GraphCity.Combinatorics.RandomOrder
 import GraphCity.Constructions.HajosSum
