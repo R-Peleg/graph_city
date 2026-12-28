@@ -12,6 +12,7 @@ import GraphCity.Extremal.SparseExpander
 import GraphCity.Families.Complete
 import GraphCity.Families.Kneser
 import GraphCity.Families.KneserConnected
+import GraphCity.Families.KneserPairs
 import GraphCity.Families.KneserSeparation
 import GraphCity.Families.KneserWide
 import GraphCity.Products.Categorical
