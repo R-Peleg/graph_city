@@ -4,6 +4,7 @@ import GraphCity.Coloring.Brooks
 import GraphCity.Coloring.GallaiTree
 import GraphCity.Coloring.Selector
 import GraphCity.Coloring.SelectorFour
+import GraphCity.Coloring.SelectorHub
 import GraphCity.Coloring.SelectorThree
 import GraphCity.Coloring.Touching
 import GraphCity.Coloring.Wide
