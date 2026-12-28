@@ -12,6 +12,7 @@ import GraphCity.Extremal.SparseExpander
 import GraphCity.Families.Complete
 import GraphCity.Families.Kneser
 import GraphCity.Families.KneserConnected
+import GraphCity.Families.KneserSeparation
 import GraphCity.Families.KneserWide
 import GraphCity.Products.Categorical
 import GraphCity.Products.CliqueRigidity
@@ -21,5 +22,6 @@ import GraphCity.Products.Join
 import GraphCity.Products.ListRigidity
 import GraphCity.Products.Pinned
 import GraphCity.Spectral.ExpanderMixing
+import GraphCity.Topology.LayerPotential
 import GraphCity.Topology.OctahedralTucker
 import GraphCity.Walks.Periodic
